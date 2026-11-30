@@ -1,0 +1,6 @@
+{
+  "name": "Orbit AI",
+  "description": "Assistant SaaS pour concevoir, planifier et organiser votre activité en ligne, vos offres et vos contenus.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,499 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil applicatif et préférences non sensibles de l'utilisateur Business IA.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "activeProjectId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "reducedMotion": {
+          "type": "boolean"
+        },
+        "defaultTone": {
+          "type": "string",
+          "enum": ["professionnel", "pedagogique", "direct", "inspirant"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "displayName", "activeProjectId", "reducedMotion", "defaultTone", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Données personnelles isolées (email, photo de profil) strictement réservées au propriétaire.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "email", "photoURL", "createdAt", "updatedAt"]
+    },
+    "BusinessProject": {
+      "title": "BusinessProject",
+      "description": "Projet entrepreneurial conçu dans Business IA avec son positionnement et ses canaux.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "businessType": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "targetAudience": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 240
+        },
+        "problemToSolve": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 500
+        },
+        "offerSummary": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "channels": {
+          "type": "array",
+          "description": "Canaux prioritaires (maximum 12 éléments)."
+        },
+        "shortTermGoal": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 300
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "paused", "archived"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "businessType",
+        "targetAudience",
+        "problemToSolve",
+        "offerSummary",
+        "channels",
+        "shortTermGoal",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RoadmapTask": {
+      "title": "RoadmapTask",
+      "description": "Tâche actionnable de la feuille de route d'un projet.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 180
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["haute", "moyenne", "basse"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["todo", "in_progress", "done"]
+        },
+        "phase": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "orderIndex": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "projectId", "title", "description", "priority", "status", "phase", "orderIndex", "createdAt", "updatedAt"]
+    },
+    "ContentDraft": {
+      "title": "ContentDraft",
+      "description": "Brouillon de contenu marketing ou éditorial à vérifier avant publication.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "format": {
+          "type": "string",
+          "enum": ["post", "description", "video_idea", "headline", "cta"]
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["linkedin", "instagram", "tiktok", "whatsapp", "facebook", "youtube", "x", "threads", "pinterest", "telegram", "newsletter", "general"]
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "cta": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "rationale": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "isAiGenerated": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "reviewed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "projectId", "title", "format", "channel", "body", "cta", "rationale", "isAiGenerated", "status", "createdAt", "updatedAt"]
+    },
+    "CalendarEntry": {
+      "title": "CalendarEntry",
+      "description": "Entrée planifiée dans le calendrier éditorial avec statut explicite.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "draftId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["linkedin", "instagram", "tiktok", "whatsapp", "facebook", "youtube", "x", "threads", "pinterest", "telegram", "newsletter"]
+        },
+        "scheduledDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "scheduledTime": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["brouillon", "programmee", "publiee", "echec"]
+        },
+        "isDemoChannel": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "projectId",
+        "draftId",
+        "title",
+        "channel",
+        "scheduledDate",
+        "scheduledTime",
+        "notes",
+        "status",
+        "isDemoChannel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BrandVoiceProfile": {
+      "title": "BrandVoiceProfile",
+      "description": "Profil éditorial Voix de Marque réutilisé pour aligner les brouillons et vidéos d'un projet.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "voiceName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "toneSummary": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "audiencePersona": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "preferredTerms": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "forbiddenTerms": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "proofAngles": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "signatureCta": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "projectId",
+        "voiceName",
+        "toneSummary",
+        "audiencePersona",
+        "preferredTerms",
+        "forbiddenTerms",
+        "proofAngles",
+        "signatureCta",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VideoStoryboard": {
+      "title": "VideoStoryboard",
+      "description": "Scénario structuré et paramètres de rendu vidéo direct (sans blob binaire).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "hook": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["16:9", "9:16", "1:1"]
+        },
+        "stylePreset": {
+          "type": "string",
+          "enum": ["executive_sapphire", "obsidian_gold", "orbit_night", "graphite_studio", "editorial_light", "lime_contrast"]
+        },
+        "brandLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "captionText": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "ctaText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "rationale": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "scenes": {
+          "type": "array",
+          "description": "Liste bornée de 1 à 6 scènes vidéo."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "projectId",
+        "title",
+        "hook",
+        "aspectRatio",
+        "stylePreset",
+        "brandLabel",
+        "captionText",
+        "ctaText",
+        "rationale",
+        "scenes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Profil public/préférences d'espace de travail de l'utilisateur authentifié."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Informations personnelles isolées (email, photoURL) accessibles uniquement par l'utilisateur propriétaire."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/BusinessProject" },
+      "description": "Projets d'activité créés par l'utilisateur."
+    },
+    "/users/{userId}/projects/{projectId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/RoadmapTask" },
+      "description": "Tâches de la feuille de route rattachées à un projet donné."
+    },
+    "/users/{userId}/drafts/{draftId}": {
+      "schema": { "$ref": "#/entities/ContentDraft" },
+      "description": "Brouillons de contenu générés ou rédigés pour les projets de l'utilisateur."
+    },
+    "/users/{userId}/calendar/{entryId}": {
+      "schema": { "$ref": "#/entities/CalendarEntry" },
+      "description": "Publications planifiées dans le calendrier éditorial de l'utilisateur."
+    },
+    "/users/{userId}/brandVoices/{voiceId}": {
+      "schema": { "$ref": "#/entities/BrandVoiceProfile" },
+      "description": "Profils Voix de Marque associés aux projets de l'utilisateur."
+    },
+    "/users/{userId}/videoProjects/{videoId}": {
+      "schema": { "$ref": "#/entities/VideoStoryboard" },
+      "description": "Scénarios vidéo multi-scènes enregistrés par l'utilisateur."
+    }
+  }
+}
